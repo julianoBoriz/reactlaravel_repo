@@ -4,8 +4,11 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 
-Route::inertia('/', 'welcome')->name('home');
+Route::inertia('/welcome', 'welcome')->name('home');
 
-Route::get('/home', function() {
-    return Inertia::render('Home', ['name' => 'Isaac']);
+Route::get('/', function() {
+    return Inertia::render('Home', ['user' => 'Isaac']);
+});
+Route::get('/teste', function(){
+    return Inertia::render('teste');
 });
