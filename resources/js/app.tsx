@@ -6,5 +6,7 @@ void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     progress: {
         color: '#fff',
+        delay: 250,
+        showSpinner: true,
     },
 });

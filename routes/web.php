@@ -1,14 +1,9 @@
 <?php
 
+use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+Route::get('/', [PostController::class, 'index']);
+Route::resource('posts', PostController::class)->except('index');
 
-Route::inertia('/welcome', 'welcome')->name('home');
-
-Route::get('/', function() {
-    return Inertia::render('Home', ['user' => 'Isaac']);
-});
-Route::get('/teste', function(){
-    return Inertia::render('teste');
-});

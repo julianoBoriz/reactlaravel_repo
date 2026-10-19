@@ -1,17 +1,37 @@
 import { Link } from "@inertiajs/react";
 import Layout from "../layouts/layout";
 
-function Home({ user }) {
+export default function Home({ posts }) {
+    console.log(posts);
     return (
         <>
-            <h1 className="bg-green-200 text-3xl">Hello {user}</h1>
-            <Link className="bg-cyan-500 hover:bg-cyan-600 text-2xl text-white" href={"/teste"}>
-            Teste
-            </Link>
+            <h1 className="bg-green-200 text-3xl">Hello</h1>
+
+            <div>
+                {posts.data.map(post => (
+                    <div key={post.id} className="p-4 border-b">
+                        <div className="text-sm font-light text-slate-600">
+                            <span>Criado em: </span>
+                            <span>{new Date(post.created_at).toLocaleTimeString()}</span>
+                        </div>
+
+
+                        <p className="font-medium">{post.body}</p>
+                    </div>
+                ))}
+            </div>
+            <div className="py-12 px-4">
+                {posts.links.map((link) => (
+                    <Link
+                        key={link.label}
+                        href={link.url}
+                        dangerouslySetInnerHTML={{ __html: link.label }}
+                        className={`p-1 mx-1 ${ link.active ? "text-blue-500 font-bold" : '' }`}
+                    />
+                ))}
+            </div>
         </>
     )
 }
 
 Home.layout = page => <Layout children={page} />
-
-export default Home;
