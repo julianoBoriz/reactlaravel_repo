@@ -1,7 +1,10 @@
 import { Link } from "@inertiajs/react";
 import Layout from "../layouts/layout";
+import { useRoute } from "../../../vendor/tightenco/ziggy"
 
 export default function Home({ posts }) {
+    const route = useRoute()
+
     console.log(posts);
     return (
         <>
@@ -17,6 +20,10 @@ export default function Home({ posts }) {
 
 
                         <p className="font-medium">{post.body}</p>
+
+                        <Link href={`/posts/${post.id}`} className="text-blue-500 font-semibold">Ver mais</Link>
+
+                        {/* <Link href={route('posts.show', post)} className="text-blue-500 font-semibold">Ver mais</Link> */}
                     </div>
                 ))}
             </div>
