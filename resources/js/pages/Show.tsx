@@ -1,4 +1,4 @@
-import { useForm } from "@inertiajs/react";
+import { Link, useForm } from "@inertiajs/react";
 import { useRoute } from "../../../vendor/tightenco/ziggy/src/js";
 
 export default function Show({ post }) {
@@ -25,6 +25,8 @@ export default function Show({ post }) {
                 <form onSubmit={enviar}>
                     <button className="bg-red-500 rounded-md text-sm px-4 py-1 text-white">Delete</button>
                 </form>
+                {/* <Link href={`/posts/${post.id}/edit`} className="bg-green-400 rounded-md text-sm px-4 py-1 text-white">Atualizar</Link> */}
+                <Link href={route('posts.edit', post)} className="bg-green-400 rounded-md text-sm px-4 py-1 text-white">Atualizar</Link>
             </div>
         </div>
         </>
