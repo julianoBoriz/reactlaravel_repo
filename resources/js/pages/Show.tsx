@@ -26,7 +26,7 @@ export default function Show({ post }) {
                     <button className="bg-red-500 rounded-md text-sm px-4 py-1 text-white">Delete</button>
                 </form>
                 {/* <Link href={`/posts/${post.id}/edit`} className="bg-green-400 rounded-md text-sm px-4 py-1 text-white">Atualizar</Link> */}
-                <Link href={route('posts.edit', post)} className="bg-green-400 rounded-md text-sm px-4 py-1 text-white">Atualizar</Link>
+                <Link href={`/posts/${post.id}/edit`} className="bg-green-400 rounded-md text-sm px-4 py-1 text-white">Atualizar</Link>
             </div>
         </div>
         </>

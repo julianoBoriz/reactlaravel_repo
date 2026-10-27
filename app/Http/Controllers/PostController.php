@@ -62,7 +62,17 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
-        //
+        sleep(2);
+        
+        $fields = $request->validate([
+            'body' => ['required']
+        ]);
+
+        $post->update($fields);
+
+        return redirect('/')->with(
+            'message', 'O post foi atualizado!'
+        );
     }
 
     /**

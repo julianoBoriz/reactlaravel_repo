@@ -11,7 +11,7 @@ export default function Create({ post }) {
     function enviar(e) {
         e.preventDefault();
         // 
-        put(route('posts.update', post));
+        put(`/posts/${post.id}`);
     };
     console.log(errors);
 
@@ -34,4 +34,3 @@ export default function Create({ post }) {
         </>
     )
 }
-Edit.layout = page => <Layout children={page} />
