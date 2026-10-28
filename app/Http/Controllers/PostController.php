@@ -71,7 +71,7 @@ class PostController extends Controller
         $post->update($fields);
 
         return redirect('/')->with(
-            'message', 'O post foi atualizado!'
+            'atualizar', 'O post foi atualizado!'
         );
     }
 
